@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SebEx – Contact Support</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #0A1A2F; /* Navy */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: #0A1A2F;
+        width: 430px;
+        padding: 28px;
+        margin-top: 40px;
+        border-radius: 15px;
+        border: 4px solid;
+        border-image-slice: 1;
+        border-width: 4px;
+        border-image-source: linear-gradient(45deg, #D4AF37, #FFD700);
+        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        color: #FFD700;
+    }
+
+    .logo {
+        width: 130px;
+        display: block;
+        margin: 0 auto 10px auto;
+    }
+
+    h2, h3 {
+        text-align: center;
+        color: #FFD700;
+        font-weight: 800;
+    }
+
+    label {
+        margin-top: 14px;
+        display: block;
+        font-weight: 600;
+        color: #FFD700;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #FFD700;
+        border-radius: 8px;
+        margin-top: 6px;
+        color: #0A1A2F;
+        background: #F5F5F5;
+        font-weight: 600;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        border: none;
+        font-size: 16px;
+        background-color: #FFD700;
+        color: #0A1A2F;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.02);
+        opacity: 0.9;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+        margin-top: 12px;
+        border: 1px solid #FFD700;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .faq-question {
+        background: #FFD700;
+        color: #0A1A2F;
+        padding: 12px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .faq-answer {
+        display: none;
+        padding: 12px;
+        background: #142a47;
+        color: #FFD700;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="https://i.ibb.co/YBpfm8cF/sebex.png" class="logo">
+
+    <h2>Contact Support</h2>
+
+    <form id="supportForm">
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Your Email</label>
+        <input type="email" name="email" required>
+
+        <label>Your Message</label>
+        <textarea name="message" rows="3" placeholder="Describe your issue"></textarea>
+
+        <button type="submit">Submit Support Request</button>
+
+        <button type="button" onclick="sendWhatsApp()">WhatsApp Support</button>
+    </form>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <!-- FAQ Section -->
+    <div class="faq-item">
+        <div class="faq-question">How do I make a reservation?</div>
+        <div class="faq-answer">Go to the “Make a Reservation” page, fill in your details, and submit. You will receive a Booking ID.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">How do I track my booking?</div>
+        <div class="faq-answer">Use your Booking ID on the “Track My Booking” page to view your cargo status.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Can I cancel my reservation?</div>
+        <div class="faq-answer">Yes, use the “Cancel My Reservation” page. You will receive a cancellation email immediately.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">Which cities do you deliver to?</div>
+        <div class="faq-answer">SebEx operates in Harare, Bulawayo, Mutare, Gweru, and Masvingo.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">How is pricing calculated?</div>
+        <div class="faq-answer">Pricing is based on truck type, distance, and cargo weight.</div>
+    </div>
+
+</div>
+
+<script>
+// WhatsApp Support
+function sendWhatsApp() {
+    const name = document.querySelector("input[name='name']").value;
+    const email = document.querySelector("input[name='email']").value;
+    const message = document.querySelector("textarea[name='message']").value;
+
+    const text = `Hello SebEx Support,%0A%0AMy name: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+
+    window.open(`https://wa.me/263785966037?text=${text}`, "_blank");
+}
+
+// FAQ Accordion Behavior
+const questions = document.querySelectorAll(".faq-question");
+
+questions.forEach(q => {
+    q.addEventListener("click", () => {
+        const answer = q.nextElementSibling;
+        const open = answer.style.display === "block";
+        document.querySelectorAll(".faq-answer").forEach(a => a.style.display = "none");
+        answer.style.display = open ? "none" : "block";
+    });
+});
+</script>
+
+</body>
+</html>
